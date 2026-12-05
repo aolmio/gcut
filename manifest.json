@@ -1,0 +1,20 @@
+{
+  "name": "မြန်မာရွှေ တွက်ချက်စက် (Gold Calculator Suite)",
+  "short_name": "ရွှေတွက်စက်",
+  "description": "Myanmar Gold Weight, Cut Length, V-Groove Calculator and True 1:1 Fullscreen Ruler",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#b45309",
+  "lang": "my",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

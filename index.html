@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#b45309">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ရွှေတွက်စက်">
+  <title>Gold Calculator Suite</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/calculator.css">
+  <link rel="stylesheet" href="./css/ruler.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="app-header">
+    <div class="brand-wrap">
+      <span class="gold-badge">Au</span>
+      <div class="title-stack">
+        <span class="app-title">မြန်မာရွှေ တွက်ချက်စက်</span>
+        <span class="app-subtitle">အရှည် • ကျန်ရွှေအလေးချိန် • V မြောင်း • 1:1 ပေတံ</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="pwa-bar">
+        <span class="offline-badge" id="offlineBadge">Offline</span>
+        <button type="button" class="pwa-install-btn" id="btnInstallPwa">App ထည့်သွင်းမည်</button>
+      </div>
+      <div class="system-control">
+        <div class="system-toggle" role="group" aria-label="Gold Weight System">
+          <button type="button" class="sys-btn active" id="btnSysNew">စနစ်သစ် (16.329325g)</button>
+          <button type="button" class="sys-btn" id="btnSysOld">စနစ်ဟောင်း (16.606g)</button>
+        </div>
+        <div class="sys-spec-badge" id="systemSpecText">စနစ်သစ်: ၁ ကျပ် = 16.329325 g (၁၂၈ ရွေး)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="tab1">
+      <span>အရှည်တွက်</span>
+      <small>အလေးချိန် → အရှည်</small>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab2">
+      <span>အလေးချိန်တွက်</span>
+      <small>အရှည်ဖြတ် → ကျန်ရွှေ</small>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tab3">
+      <span>V မြောင်းတွက်</span>
+      <small>ရွှေပြား / ကြိတ်တုံး</small>
+    </button>
+  </div>
+
+  <div id="tab1" class="tab-content active">
+    <div class="tab-layout">
+      <div class="tab-inputs-col">
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၁</span> မူလအလေးချိန်</span>
+            <span class="unit-hint">၁ ကျပ် = ၁၆ ပဲ = ၁၂၈ ရွေး</span>
+          </div>
+          <div class="grid-3">
+            <div class="input-group">
+              <label for="origKyat">ကျပ်</label>
+              <input type="text" inputmode="decimal" id="origKyat" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="origPe">ပဲ</label>
+              <input type="text" inputmode="decimal" id="origPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="origYway">ရွေး</label>
+              <input type="text" inputmode="decimal" id="origYway" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၂</span> လိုချင်သောအလေးချိန် (ကျန်ရှိမည့်ရွှေ)</span>
+          </div>
+          <div class="grid-3">
+            <div class="input-group">
+              <label for="targetKyat">ကျပ်</label>
+              <input type="text" inputmode="decimal" id="targetKyat" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetPe">ပဲ</label>
+              <input type="text" inputmode="decimal" id="targetPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetYway">ရွေး</label>
+              <input type="text" inputmode="decimal" id="targetYway" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၃</span> မူလစုစုပေါင်းအရှည်</span>
+          </div>
+          <div class="grid-len cm-mode" id="lenContainer1">
+            <div class="input-group">
+              <label id="lblLen1Val1" for="origLenVal1">စင်တီမီတာ (cm)</label>
+              <input type="text" inputmode="decimal" id="origLenVal1" placeholder="0">
+            </div>
+            <div class="input-group" id="wrapLen1Val2" style="display: none;">
+              <label for="origLenVal2">ပဲ (1/16)</label>
+              <input type="text" inputmode="decimal" id="origLenVal2" placeholder="0">
+            </div>
+            <div class="input-group unit-select-group">
+              <label for="lenUnit1">ယူနစ်</label>
+              <select id="lenUnit1">
+                <option value="cm">cm</option>
+                <option value="in">inch</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errTab1"></div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-action btn-reset-safe" id="resetBtnTab1">ရှင်းလင်းမည် (Reset)</button>
+        </div>
+      </div>
+
+      <div class="tab-results-col">
+        <div class="illumination-box">
+          <div class="box-header">
+            <div class="box-header-left">
+              <span class="box-header-title">တွက်ချက်မှုရလဒ်</span>
+              <span class="box-system-tag" data-sys-badge>စနစ်သစ်</span>
+            </div>
+          </div>
+
+          <div class="ruler-controls">
+            <div class="mode-switch">
+              <button type="button" class="mode-pill active" id="btnMode1True">1:1 အစစ်တိုင်းရန်</button>
+              <button type="button" class="mode-pill" id="btnMode1Pct">% အချိုးပြ</button>
+            </div>
+            <div class="ruler-action-btns">
+              <button type="button" class="fullscreen-trigger-btn" id="btnFullscreen1">⛶ ဖန်သားပြင်အပြည့်</button>
+              <button type="button" class="calib-trigger-btn uncalibrated" data-calib-btn>ပေတံချိန်ညှိရန်</button>
+            </div>
+          </div>
+
+          <div class="true-ruler-panel active" id="truePanel1">
+            <div class="true-ruler-toolbar">
+              <span><strong>0</strong> မျဉ်းတွင် ရွှေအစွန်းကို ကပ်၍တိုင်းပါ</span>
+              <button type="button" class="side-toggle-btn" id="btnCutSide1">ဖြတ်ပိုင်း: ဘယ်ဘက်</button>
+            </div>
+            <div class="true-ruler-viewport" id="rulerViewport1">
+              <canvas id="rulerCanvas1"></canvas>
+            </div>
+            <div class="true-ruler-hint">
+              <span id="rulerStatus1">ဖန်သားပြင်ပေါ်သို့ ရွှေချောင်းတင်၍ ဖြတ်မှတ်ကို မှတ်သားပါ</span>
+              <span id="screenSpan1"></span>
+            </div>
+          </div>
+
+          <div class="pct-bar-panel hidden" id="pctPanel1">
+            <div class="progress-bar">
+              <div class="bar-cut" id="barCut1"></div>
+              <div class="bar-remain" id="barRemain1"></div>
+            </div>
+            <div class="progress-label">
+              <span class="tag-cut" id="lblCutPct1">ဖြတ်မည့်အပိုင်း: 0%</span>
+              <span class="tag-remain" id="lblRemainPct1">ကျန်ရှိမည့်အပိုင်း: 100%</span>
+            </div>
+          </div>
+
+          <div class="res-list">
+            <div class="res-item">
+              <span>စုစုပေါင်း အလေးချိန်:</span>
+              <span class="res-val" id="totalWeight1">-</span>
+            </div>
+            <div class="res-item sub-equiv">
+              <span id="totalWeight1EquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+              <span class="res-val" id="totalWeight1Equiv">-</span>
+            </div>
+            <div class="res-item">
+              <span>စုစုပေါင်း အလျား:</span>
+              <span class="res-val" id="totalLen1">-</span>
+            </div>
+
+            <hr>
+
+            <div class="res-item highlight-cut">
+              <span>ဖြတ်ရမည့် အလေးချိန်:</span>
+              <span class="res-val" id="cutWeight1">-</span>
+            </div>
+            <div class="res-item sub-equiv">
+              <span id="cutWeight1EquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+              <span class="res-val" id="cutWeight1Equiv">-</span>
+            </div>
+            <div class="res-item highlight-cut">
+              <span>ဖြတ်ရမည့် အလျား (cm):</span>
+              <span class="res-val" id="cutCm1">-</span>
+            </div>
+            <div class="res-item highlight-cut">
+              <span>ဖြတ်ရမည့် အလျား (in):</span>
+              <span class="res-val" id="cutInPe1">-</span>
+            </div>
+            <div class="res-item">
+              <span>ဖြတ်ရမည့် ရာခိုင်နှုန်း:</span>
+              <span class="res-val" id="cutPct1">-</span>
+            </div>
+
+            <hr>
+
+            <div class="res-item highlight-remain">
+              <span>ကျန်ရှိမည့် အလေးချိန်:</span>
+              <span class="res-val" id="remainWeight1">-</span>
+            </div>
+            <div class="res-item sub-equiv">
+              <span id="remainWeight1EquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+              <span class="res-val" id="remainWeight1Equiv">-</span>
+            </div>
+            <div class="res-item highlight-remain">
+              <span>ကျန်ရှိမည့် အလျား (cm):</span>
+              <span class="res-val" id="remainCm1">-</span>
+            </div>
+            <div class="res-item highlight-remain">
+              <span>ကျန်ရှိမည့် အလျား (in):</span>
+              <span class="res-val" id="remainInPe1">-</span>
+            </div>
+            <div class="res-item">
+              <span>ကျန်ရှိမည့် ရာခိုင်နှုန်း:</span>
+              <span class="res-val" id="remainPct1">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab2" class="tab-content">
+    <div class="tab-layout">
+      <div class="tab-inputs-col">
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၁</span> မူလစုစုပေါင်း အလေးချိန်</span>
+            <span class="unit-hint">၁ ကျပ် = ၁၆ ပဲ = ၁၂၈ ရွေး</span>
+          </div>
+          <div class="grid-3">
+            <div class="input-group">
+              <label for="wOrigKyat">ကျပ်</label>
+              <input type="text" inputmode="decimal" id="wOrigKyat" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="wOrigPe">ပဲ</label>
+              <input type="text" inputmode="decimal" id="wOrigPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="wOrigYway">ရွေး</label>
+              <input type="text" inputmode="decimal" id="wOrigYway" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၂</span> မူလစုစုပေါင်း အရှည်</span>
+          </div>
+          <div class="grid-len cm-mode" id="lenContainer2Total">
+            <div class="input-group">
+              <label id="lblLen2TotalVal1" for="wTotalLenVal1">စင်တီမီတာ (cm)</label>
+              <input type="text" inputmode="decimal" id="wTotalLenVal1" placeholder="0">
+            </div>
+            <div class="input-group" id="wrapLen2TotalVal2" style="display: none;">
+              <label for="wTotalLenVal2">ပဲ (1/16)</label>
+              <input type="text" inputmode="decimal" id="wTotalLenVal2" placeholder="0">
+            </div>
+            <div class="input-group unit-select-group">
+              <label for="lenUnit2Total">ယူနစ်</label>
+              <select id="lenUnit2Total">
+                <option value="cm">cm</option>
+                <option value="in">inch</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၃</span> ဖြတ်တောက်မည့် အရှည်</span>
+          </div>
+          <div class="grid-len cm-mode" id="lenContainer2Cut">
+            <div class="input-group">
+              <label id="lblLen2CutVal1" for="wCutLenVal1">စင်တီမီတာ (cm)</label>
+              <input type="text" inputmode="decimal" id="wCutLenVal1" placeholder="0">
+            </div>
+            <div class="input-group" id="wrapLen2CutVal2" style="display: none;">
+              <label for="wCutLenVal2">ပဲ (1/16)</label>
+              <input type="text" inputmode="decimal" id="wCutLenVal2" placeholder="0">
+            </div>
+            <div class="input-group unit-select-group">
+              <label for="lenUnit2Cut">ယူနစ်</label>
+              <select id="lenUnit2Cut">
+                <option value="cm">cm</option>
+                <option value="in">inch</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errTab2"></div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-action btn-reset-safe" id="resetBtnTab2">ရှင်းလင်းမည် (Reset)</button>
+        </div>
+      </div>
+
+      <div class="tab-results-col">
+        <div class="illumination-box">
+          <div class="box-header">
+            <div class="box-header-left">
+              <span class="box-header-title">တွက်ချက်မှုရလဒ်</span>
+              <span class="box-system-tag" data-sys-badge>စနစ်သစ်</span>
+            </div>
+          </div>
+
+          <div class="ruler-controls">
+            <div class="mode-switch">
+              <button type="button" class="mode-pill active" id="btnMode2True">1:1 အစစ်တိုင်းရန်</button>
+              <button type="button" class="mode-pill" id="btnMode2Pct">% အချိုးပြ</button>
+            </div>
+            <div class="ruler-action-btns">
+              <button type="button" class="fullscreen-trigger-btn" id="btnFullscreen2">⛶ ဖန်သားပြင်အပြည့်</button>
+              <button type="button" class="calib-trigger-btn uncalibrated" data-calib-btn>ပေတံချိန်ညှိရန်</button>
+            </div>
+          </div>
+
+          <div class="true-ruler-panel active" id="truePanel2">
+            <div class="true-ruler-toolbar">
+              <span><strong>0</strong> မျဉ်းတွင် ရွှေအစွန်းကို ကပ်၍တိုင်းပါ</span>
+              <button type="button" class="side-toggle-btn" id="btnCutSide2">ဖြတ်ပိုင်း: ဘယ်ဘက်</button>
+            </div>
+            <div class="true-ruler-viewport" id="rulerViewport2">
+              <canvas id="rulerCanvas2"></canvas>
+            </div>
+            <div class="true-ruler-hint">
+              <span id="rulerStatus2">ဖန်သားပြင်ပေါ်သို့ ရွှေချောင်းတင်၍ ဖြတ်မှတ်ကို မှတ်သားပါ</span>
+              <span id="screenSpan2"></span>
+            </div>
+          </div>
+
+          <div class="pct-bar-panel hidden" id="pctPanel2">
+            <div class="progress-bar">
+              <div class="bar-cut" id="barCut2"></div>
+              <div class="bar-remain" id="barRemain2"></div>
+            </div>
+            <div class="progress-label">
+              <span class="tag-cut" id="lblCutPct2">ဖြတ်မည့်အပိုင်း: 0%</span>
+              <span class="tag-remain" id="lblRemainPct2">ကျန်ရှိမည့်အပိုင်း: 100%</span>
+            </div>
+          </div>
+
+          <div class="res-list">
+            <div class="res-item">
+              <span>စုစုပေါင်း အလေးချိန်:</span>
+              <span class="res-val" id="totalWeight2">-</span>
+            </div>
+            <div class="res-item sub-equiv">
+              <span id="totalWeight2EquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+              <span class="res-val" id="totalWeight2Equiv">-</span>
+            </div>
+            <div class="res-item">
+              <span>စုစုပေါင်း အလျား:</span>
+              <span class="res-val" id="totalLen2">-</span>
+            </div>
+
+            <hr>
+
+            <div class="res-item highlight-cut">
+              <span>ဖြတ်ထုတ်လိုက်သော အလျား:</span>
+              <span class="res-val" id="cutLen2">-</span>
+            </div>
+            <div class="res-item highlight-cut">
+              <span>ဖြတ်ထုတ်လိုက်သော ရွှေအလေးချိန်:</span>
+              <span class="res-val" id="cutWeight2">-</span>
+            </div>
+            <div class="res-item sub-equiv">
+              <span id="cutWeight2EquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+              <span class="res-val" id="cutWeight2Equiv">-</span>
+            </div>
+            <div class="res-item">
+              <span>ဖြတ်ထုတ်လိုက်သော ရာခိုင်နှုန်း:</span>
+              <span class="res-val" id="cutPct2">-</span>
+            </div>
+
+            <hr>
+
+            <div class="res-item highlight-remain">
+              <span>ကျန်ရှိမည့် ရွှေအလေးချိန်:</span>
+              <span class="res-val" id="remainWeight2">-</span>
+            </div>
+            <div class="res-item sub-equiv">
+              <span id="remainWeight2EquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+              <span class="res-val" id="remainWeight2Equiv">-</span>
+            </div>
+            <div class="res-item highlight-remain">
+              <span>ကျန်ရှိမည့် အလျား (cm):</span>
+              <span class="res-val" id="remainCm2">-</span>
+            </div>
+            <div class="res-item highlight-remain">
+              <span>ကျန်ရှိမည့် အလျား (in):</span>
+              <span class="res-val" id="remainInPe2">-</span>
+            </div>
+            <div class="res-item">
+              <span>ကျန်ရှိမည့် ရာခိုင်နှုန်း:</span>
+              <span class="res-val" id="remainPct2">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab3" class="tab-content">
+    <div class="tab-layout">
+      <div class="tab-inputs-col">
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၁</span> ရွှေအလေးချိန်နှင့် အရည်အသွေး</span>
+            <span class="unit-hint">၁ ကျပ် = ၁၆ ပဲ = ၁၂၈ ရွေး</span>
+          </div>
+          <div class="grid-4">
+            <div class="input-group">
+              <label for="kyats">ကျပ်</label>
+              <input type="text" inputmode="decimal" id="kyats" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="pe">ပဲ</label>
+              <input type="text" inputmode="decimal" id="pe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="yway">ရွေး</label>
+              <input type="text" inputmode="decimal" id="yway" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="grams">ဂရမ် (g)</label>
+              <input type="text" inputmode="decimal" id="grams" placeholder="0">
+            </div>
+          </div>
+          <div class="input-group left-label" style="margin-top: 10px;">
+            <label for="goldPurity">ရွှေရည် (Gold Purity)</label>
+            <select id="goldPurity">
+              <option value="19.25">၁၆ ပဲရည် (19.25 g/cm³)</option>
+              <option value="17.8" selected>၁၅ ပဲရည် (17.8 g/cm³)</option>
+              <option value="17.2">၁၄ ပဲရည် (17.2 g/cm³)</option>
+              <option value="15.5">၁၂ ပဲရည် (15.5 g/cm³)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="section-title">
+            <span class="section-step"><span class="step-dot">၂</span> နောက်ဆုံး လိုချင်သည့် ရွှေပြားအရွယ်အစား</span>
+          </div>
+          <div class="subsection-title">အကျယ် (Width)</div>
+          <div class="grid-4">
+            <div class="input-group">
+              <label for="targetWidthInch">လက်မ (in)</label>
+              <input type="text" inputmode="decimal" id="targetWidthInch" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetWidthPe">အပိုပဲ</label>
+              <input type="text" inputmode="decimal" id="targetWidthPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetWidthTotalPe">စုစုပေါင်း ပဲ</label>
+              <input type="text" inputmode="decimal" id="targetWidthTotalPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetWidthMm">မီလီမီတာ (mm)</label>
+              <input type="text" inputmode="decimal" id="targetWidthMm" placeholder="0">
+            </div>
+          </div>
+
+          <div class="subsection-title">အရှည် (Length)</div>
+          <div class="grid-4">
+            <div class="input-group">
+              <label for="targetLengthInch">လက်မ (in)</label>
+              <input type="text" inputmode="decimal" id="targetLengthInch" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetLengthPe">အပိုပဲ</label>
+              <input type="text" inputmode="decimal" id="targetLengthPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetLengthTotalPe">စုစုပေါင်း ပဲ</label>
+              <input type="text" inputmode="decimal" id="targetLengthTotalPe" placeholder="0">
+            </div>
+            <div class="input-group">
+              <label for="targetLengthMm">မီလီမီတာ (mm)</label>
+              <input type="text" inputmode="decimal" id="targetLengthMm" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errTab3"></div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-action btn-calc" id="btnCalcVGroove">တွက်ချက်မည်</button>
+          <button type="button" class="btn-action btn-reset-safe" id="resetBtnTab3">ရှင်းလင်းမည်</button>
+        </div>
+      </div>
+
+      <div class="tab-results-col">
+        <div class="result-placeholder" id="vGroovePlaceholder">
+          ရွှေအလေးချိန်နှင့် လိုချင်သည့် ရွှေပြားအရွယ်အစားကို ထည့်သွင်းပြီး "တွက်ချက်မည်" ကို နှိပ်ပါ။
+        </div>
+
+        <div class="result-box" id="resultBox">
+          <div class="box-header">
+            <div class="box-header-left">
+              <span class="box-header-title">V မြောင်း တွက်ချက်မှုရလဒ်</span>
+              <span class="box-system-tag" data-sys-badge>စနစ်သစ်</span>
+            </div>
+          </div>
+
+          <div class="result-title">အခြေခံအချက်အလက်များ</div>
+          <div class="res-item">
+            <span>ရွှေအလေးချိန် (<span id="resVSystemLabel">စနစ်သစ်</span>):</span>
+            <span class="res-val" id="resVWeightPrimary">-</span>
+          </div>
+          <div class="res-item sub-equiv">
+            <span id="resVWeightEquivLbl">စနစ်ဟောင်းဖြင့် ညီမျှချိန်:</span>
+            <span class="res-val" id="resVWeightEquiv">-</span>
+          </div>
+          <div class="res-item">
+            <span>ရွှေထုထည် (Volume):</span>
+            <span class="res-val" id="resVolume">-</span>
+          </div>
+          <div class="res-item">
+            <span>နောက်ဆုံးရမည့် ရွှေပြားအထူ:</span>
+            <span class="res-val" id="resPlateThickness">-</span>
+          </div>
+
+          <div class="result-title" style="margin-top: 14px;">ရွေးချယ်မှု ၁ - အကျယ်တန်းညှိမည့် ဒေါင့်မှန်စတုဂံ (Rectangle)</div>
+          <div class="res-item">
+            <span>အကျယ် (Width):</span>
+            <span class="res-val" id="resRectWidth">-</span>
+          </div>
+          <div class="res-item">
+            <span>ကြိတ်ရမည့် V အထူ (Thickness):</span>
+            <span class="res-val" id="resRectThick">-</span>
+          </div>
+          <div class="res-item">
+            <span>ရွှေချောင်းအရှည် (Length):</span>
+            <span class="res-val" id="resRectLen">-</span>
+          </div>
+
+          <div class="result-title" style="margin-top: 14px;">ရွေးချယ်မှု ၂ - လေးဘက်ညီ (Square) ပုံမှန် ဖြန့်ကြိတ်ရန်</div>
+          <div class="res-item">
+            <span>လေးဘက်ညီ အထူ/အကျယ်:</span>
+            <span class="res-val" id="resV1Side">-</span>
+          </div>
+          <div class="res-item">
+            <span>ရွှေချောင်းအရှည်:</span>
+            <span class="res-val" id="resV1Len">-</span>
+          </div>
+
+          <div class="result-title" style="margin-top: 14px;">ရွေးချယ်မှု ၃ - လေးဘက်ညီ (Square) အရှည်တန်းကြိတ်ရန်</div>
+          <div class="res-item">
+            <span>လေးဘက်ညီ အထူ/အကျယ်:</span>
+            <span class="res-val" id="resV2Side">-</span>
+          </div>
+          <div class="res-item">
+            <span>ရွှေချောင်းအရှည်:</span>
+            <span class="res-val" id="resV2Len">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fs-ruler-overlay" id="fsRulerOverlay" aria-hidden="true">
+  <div class="fs-viewport is-locked" id="fsViewport">
+    <canvas id="fsCanvas"></canvas>
+  </div>
+  <div class="fs-hud">
+    <div class="fs-info" id="fsInfo">1:1</div>
+    <div class="fs-controls">
+      <button type="button" class="fs-btn" id="fsBtnAxis">⇄</button>
+      <button type="button" class="fs-btn" id="fsBtnSide">◀▶</button>
+      <button type="button" class="fs-btn fs-btn-lock active" id="fsBtnLock">🔒</button>
+      <button type="button" class="fs-btn fs-btn-calib" id="fsBtnCalib">1:1</button>
+      <button type="button" class="fs-btn fs-btn-close" id="fsBtnClose">✕</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="calibrateModal">
+  <div class="modal-card">
+    <div class="modal-title">ဖန်သားပြင် အရွယ်အစားအစစ် ချိန်ညှိရန် (1:1 Calibration)</div>
+    <p class="modal-desc">
+      ဘဏ်ကတ် (သို့) ပေတံအစစ်ကို ဖန်သားပြင်ပေါ်တင်၍ အောက်ပါအတိုင်းအတာနှင့် တစ်ထပ်တည်းကျအောင် ချိန်ညှိပါ။ ပိုမိုတိကျစေရန် အောက်ဆုံးရှိ "ပေတံဖြင့်တိုင်းပြီး အလိုအလျောက်ချိန်ရန်" ကိုလည်း သုံးနိုင်သည်။
+    </p>
+
+    <div class="calib-ref-row">
+      <select id="calibRefSelect" class="calib-ref-select">
+        <option value="85.6">ATM / ဘဏ်ကတ် အကျယ် (85.60 mm)</option>
+        <option value="53.98">ATM / ဘဏ်ကတ် အမြင့် (53.98 mm)</option>
+        <option value="50">ပေတံ ၅ စင်တီမီတာ (50.00 mm)</option>
+        <option value="100">ပေတံ ၁၀ စင်တီမီတာ (100.00 mm)</option>
+        <option value="50.8">ပေတံ ၂ လက်မ (50.80 mm)</option>
+        <option value="custom">စိတ်ကြိုက် အတိုင်းအတာ (mm)</option>
+      </select>
+      <div class="calib-custom-wrap" id="calibCustomWrap">
+        <input type="text" inputmode="decimal" id="calibCustomMm" placeholder="mm" value="60">
+      </div>
+    </div>
+
+    <div class="calib-stage" id="calibStage">
+      <canvas id="calibCanvas"></canvas>
+    </div>
+
+    <div class="calib-slider-row">
+      <input type="range" id="calibSlider" min="1.5" max="14.0" step="0.001">
+    </div>
+
+    <div class="calib-fine-btns">
+      <button type="button" class="fine-btn" data-delta="-0.1">-0.1</button>
+      <button type="button" class="fine-btn" data-delta="-0.01">-0.01</button>
+      <button type="button" class="fine-btn" data-delta="-0.001">-0.001</button>
+      <button type="button" class="fine-btn" data-delta="0.001">+0.001</button>
+      <button type="button" class="fine-btn" data-delta="0.01">+0.01</button>
+      <button type="button" class="fine-btn" data-delta="0.1">+0.1</button>
+    </div>
+
+    <div class="calib-direct-row">
+      <label for="calibPxInput">1 mm (px):</label>
+      <input type="text" inputmode="decimal" id="calibPxInput" class="calib-mini-input">
+      <span class="calib-readout" id="calibReadout">DPI: 96.0</span>
+    </div>
+
+    <div class="calib-measure-box">
+      <div class="calib-measure-title">ပေတံဖြင့်တိုင်းပြီး အလိုအလျောက် 1:1 ချိန်ရန်</div>
+      <div class="calib-measure-row">
+        <input type="text" inputmode="decimal" id="calibMeasuredMm" placeholder="ပေတံဖြင့်တိုင်းရသော mm">
+        <button type="button" class="calib-apply-btn" id="btnApplyMeasured">တွက်ချိန်မည်</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="modal-btn modal-btn-save" id="btnCalibSave">သိမ်းဆည်းမည်</button>
+      <button type="button" class="modal-btn modal-btn-default" id="btnCalibDefault">မူလစကေး</button>
+      <button type="button" class="modal-btn modal-btn-cancel" id="btnCalibCancel">ပိတ်မည်</button>
+    </div>
+  </div>
+</div>
+
+<div class="undo-toast" id="undoToast">
+  <span>အချက်အလက်များ ရှင်းလင်းပြီးပါပြီ</span>
+  <button type="button" class="undo-btn" id="btnUndoReset">ပြန်ယူမည် (Undo)</button>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
